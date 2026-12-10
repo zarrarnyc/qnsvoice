@@ -26,7 +26,7 @@ services:
       # deploys, and its own compose parser accepts only this list form.
       - .env
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7200/health"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:7200/health"]
       interval: 30s
       timeout: 5s
       retries: 3
